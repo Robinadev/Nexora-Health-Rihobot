@@ -8,6 +8,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "seed": "tsx --env-file-if-exists=.env.development.local scripts/seed.ts",
+    "seed:reviewers": "tsx --env-file-if-exists=.env.development.local scripts/seed-reviewers.ts",
     "seed:benchmark": "tsx --env-file-if-exists=.env.development.local scripts/seed-benchmark.ts",
     "verify:access": "node scripts/verify-rbac.mjs",
     "benchmark": "node scripts/benchmark.mjs"

@@ -54,7 +54,9 @@ Requirements: Node 20+, pnpm, a Neon Postgres database.
 3. Create the schema by running the statements in [`db/schema.sql`](db/schema.sql) against the database, one statement at a time.
 4. Seed synthetic demo data: `SEED_PASSWORD='<choose 10+ characters>' pnpm seed`
    Creates `admin@`, `reception@`, `clara@` and `omar@nexora.test` accounts and a small synthetic dataset.
-5. Run: `pnpm dev`
+5. Optional, for a project-manager review: `REVIEWER_PASSWORD='<choose 12+ characters>' pnpm seed:reviewers`
+   Creates `pm.admin@`, `pm.reception@` and `pm.clinician@nexora.test`. Share the password privately, never in the repository. After the review, run `pnpm seed:reviewers -- --revoke` to deactivate the accounts and end their sessions.
+6. Run: `pnpm dev`
 
 ## Checks
 
