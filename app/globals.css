@@ -1,21 +1,21 @@
 @import 'tailwindcss';
 
 :root {
-  --background: #f3f6f5;
-  --foreground: #12211e;
+  --background: #f7fafd;
+  --foreground: #0f2740;
   --card: #ffffff;
-  --card-foreground: #12211e;
-  --muted: #e8eeec;
-  --muted-foreground: #556560;
-  --border: #d5dedb;
-  --input: #c3cfcb;
-  --primary: #0e5c55;
+  --card-foreground: #0f2740;
+  --muted: #e8f1fa;
+  --muted-foreground: #4b6178;
+  --border: #d6e3f0;
+  --input: #b9cde0;
+  --primary: #0b5cad;
   --primary-foreground: #ffffff;
   --accent: #b36b00;
   --accent-foreground: #ffffff;
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
-  --ring: #0e5c55;
+  --ring: #0b5cad;
   --radius: 0.5rem;
 }
 
@@ -57,5 +57,5 @@
 }
 
 dialog::backdrop {
-  background: rgb(18 33 30 / 0.45);
+  background: rgb(15 39 64 / 0.45);
 }
