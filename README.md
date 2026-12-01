@@ -1,37 +1,72 @@
 # Nexora Health
 
-An individual MVP project for a clinic staff workflow, focused on the patient → appointment → clinical encounter journey.
+A staff-first clinic MVP covering the patient, appointment and clinical encounter journey. Single Next.js application; no separate backend service.
+
+**Repository:** [github.com/Robinadev/Nexora-Health-Rihobot](https://github.com/Robinadev/Nexora-Health-Rihobot)
+**First-week development report:** [docs/first-week-report.md](docs/first-week-report.md)
 
 ## Status
 
-In progress. This repository currently contains the project README; application features will be added in milestone commits.
+First-week MVP implemented on branch `v0/staff-first-mvp`. See the report for what was verified, what was not, and the limitations.
 
 ## MVP scope
 
-- Staff sign-in with administrator, receptionist, and clinician roles
-- Minimal patient registration and search
-- Appointment creation, rescheduling, and cancellation with clinician-overlap prevention
-- Clinical encounter notes and basic vitals linked to appointments
+- Staff sign-in (email and password) with administrator, receptionist and clinician roles
+- Patient registration and search
+- Appointment create, reschedule and cancel, with overlap prevention
+- Clinician encounters and basic vitals, tied to completed appointments assigned to that clinician
 
 ## Role access
 
-- **Administrator:** manages staff accounts and roles; no default patient, appointment, or encounter access
-- **Receptionist:** manages clinic appointments; cannot access clinical notes or vitals
-- **Clinician:** views assigned appointments and accesses encounters for those appointments
+| Role | Can do | Cannot do |
+| --- | --- | --- |
+| Administrator | Add staff, change roles, deactivate accounts | Read patients, appointments, encounters or vitals |
+| Receptionist | Register and search patients, create, reschedule and cancel appointments | Read notes or vitals, or even whether an encounter exists |
+| Clinician | See own assigned appointments, complete them after they start, record and read encounters and vitals for them | See other clinicians' appointments or encounters, create appointments |
+
+Authorization is enforced on the server in the route wrapper (`lib/api.ts`) and again in the service queries (`lib/services/*`). Hiding a screen in the UI is never the access control.
 
 ## Technology
 
-- Database: PostgreSQL
-- Application and authentication: [enter the approved stack from the proposal]
+- Next.js 16 (App Router), React, TypeScript, Tailwind CSS
+- PostgreSQL on Neon, accessed through Drizzle ORM and a shared `pg` Pool
+- Better Auth for email and password sessions
+- Overlap prevention is a database exclusion constraint (`btree_gist`), not just application logic
 
-## Setup and testing
+The approved technical proposal document is not stored in this repository. The stack above follows the project brief (single Next.js application, PostgreSQL, Better Auth) and should be confirmed against the proposal.
 
-Setup, environment configuration, migrations, synthetic seed data, run instructions, and test commands will be documented here when the application code is added. Never commit secrets or real patient information.
+## Setup
+
+Requirements: Node 20+, pnpm, a Neon Postgres database.
+
+1. Install: `pnpm install`
+2. Environment variables (never commit them):
+   - `DATABASE_URL` Neon connection string
+   - `BETTER_AUTH_SECRET` random string of at least 32 characters (`openssl rand -base64 32`)
+   - `BETTER_AUTH_URL` optional; set it when the app has a stable public URL
+3. Create the schema by running the statements in [`db/schema.sql`](db/schema.sql) against the database, one statement at a time.
+4. Seed synthetic demo data: `SEED_PASSWORD='<choose 10+ characters>' pnpm seed`
+   Creates `admin@`, `reception@`, `clara@` and `omar@nexora.test` accounts and a small synthetic dataset.
+5. Run: `pnpm dev`
+
+## Checks
+
+| Command | What it does |
+| --- | --- |
+| `pnpm typecheck` | TypeScript check |
+| `pnpm build` | Production build |
+| `SEED_PASSWORD=... pnpm verify:access` | Signs in as each role against a running server and checks role boundaries, overlap rules, a 10-way concurrent double-booking race and the encounter gate |
+| `pnpm seed:benchmark` | Loads 1,000 synthetic patients and 1,000 synthetic appointments |
+| `SEED_PASSWORD=... BASE_URL=... pnpm benchmark -- --out docs/benchmark-results.json` | 10 concurrent workers, 100 requests per operation |
+
+There is no unit-test suite yet. `verify:access` is an integration script that needs a running server and a seeded database.
+
+## Performance targets
+
+Proposed p95 targets: reads <= 2 seconds, writes <= 3 seconds, at 10 concurrent users. Results from one run are in the report with the conditions that limit how far they can be generalised. They are not a production capacity claim.
 
 ## Security and data
 
-Use synthetic data only. Planned safeguards include role and record-level checks, protected sessions, database constraints, and append-only audit metadata. Do not add real health information to this repository.
-
-## Repository
-
-https://github.com/Robinadev/Nexora-Health-Rihobot
+- Synthetic data only. Never enter real patient information.
+- No secrets in the repository. Passwords are hashed by Better Auth.
+- Not implemented yet: audit trail, password reset, sign-in lockout policy, accessibility audit. See the report.
