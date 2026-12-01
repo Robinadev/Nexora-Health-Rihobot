@@ -44,7 +44,7 @@ The repository started with only a README: no application code and no proposal d
 | Access control | Server-side role allow-list per route plus scoped queries (see Roles below). |
 | Interface | Healthcare blue and white theme. The GitHub link was removed from the sign-in page at the request of the intern; it remains in the signed-in sidebar and in this report. |
 | Tooling | Seed script, access-and-overlap verification script, benchmark seeder and benchmark runner. |
-| Documentation | README (stack, setup, roles, checks) and this report. |
+| Documentation | README (stack, setup, roles, checks), this report, the [ERD](erd.md), the [architecture](architecture.md) and the [proposal traceability and implementation plan](proposal-traceability.md). |
 
 ### Roles, relationships and access
 
@@ -114,7 +114,8 @@ Limits of these numbers:
 
 ### Not done or not verified
 
-- The approved technical proposal document is not in the repository, so the stack was taken from the project brief and is stated in the README as needing confirmation against the proposal.
+- The technical proposal is now in `data/` and was compared with the build in [`proposal-traceability.md`](proposal-traceability.md). It is still a draft awaiting Project Manager approval, and it asks that substantial feature work wait for that approval. The MVP was built before approval was recorded, so this needs to be raised with the Project Manager.
+- The build differs from the proposal in several places: Drizzle instead of Prisma, no `audit_events`, no composite foreign key between encounter and appointment clinician, `encounters.patient_id` stored, different status values, and no Vitest or Playwright tests.
 - No automated unit-test suite and no lint run. The only automated functional check is the integration script.
 - Patient registration, appointment forms, encounter and vitals forms, and sign-out were not exercised through the browser UI.
 - No mobile or responsive check and no accessibility audit.
@@ -125,7 +126,7 @@ Limits of these numbers:
 
 ### Next steps
 
-1. Confirm the stack against the approved proposal.
+1. Get Project Manager decisions on the differences from the proposal; the full Days 8 to 14 plan is in [`proposal-traceability.md`](proposal-traceability.md).
 2. Re-run the production build and the verification script on the current branch.
 3. Add lint and unit tests; add browser-level tests for the main flows.
 4. Repeat the benchmark on a deployed environment with several runs.

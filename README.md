@@ -7,7 +7,14 @@ A staff-first clinic MVP covering the patient, appointment and clinical encounte
 
 ## Status
 
-First-week MVP implemented on branch `v0/staff-first-mvp`. See the report for what was verified, what was not, and the limitations.
+First-week MVP merged to `main`. See the report for what was verified, what was not, and the limitations.
+
+Week 1 documents:
+
+- [First-week report](docs/first-week-report.md)
+- [Entity relationship diagram](docs/erd.md)
+- [System architecture](docs/architecture.md)
+- [Proposal traceability and implementation plan](docs/proposal-traceability.md)
 
 ## MVP scope
 
@@ -33,7 +40,7 @@ Authorization is enforced on the server in the route wrapper (`lib/api.ts`) and 
 - Better Auth for email and password sessions
 - Overlap prevention is a database exclusion constraint (`btree_gist`), not just application logic
 
-The approved technical proposal document is not stored in this repository. The stack above follows the project brief (single Next.js application, PostgreSQL, Better Auth) and should be confirmed against the proposal.
+The technical proposal is stored in `data/`. It is a revised draft awaiting Project Manager approval, and it proposes Prisma where this repository uses Drizzle ORM. That and the other differences are listed in [docs/proposal-traceability.md](docs/proposal-traceability.md).
 
 ## Setup
 
