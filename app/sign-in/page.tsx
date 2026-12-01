@@ -1,9 +1,8 @@
 import { redirect } from 'next/navigation'
-import { ExternalLink, ShieldCheck } from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
 import { SignInForm } from '@/components/sign-in-form'
 import { getStaff } from '@/lib/session'
 import { ROLE_HOME } from '@/lib/roles'
-import { REPO_URL } from '@/lib/utils'
 
 export default async function SignInPage() {
   const staff = await getStaff()
@@ -25,16 +24,6 @@ export default async function SignInPage() {
           <span>Development build. Contains synthetic data only. Never enter real patient information.</span>
         </p>
       </div>
-      <a
-        href={REPO_URL}
-        target="_blank"
-        rel="noreferrer"
-        className="inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4"
-      >
-        View the GitHub repository
-        <ExternalLink className="size-4" aria-hidden />
-        <span className="sr-only">(opens in a new tab)</span>
-      </a>
     </main>
   )
 }
