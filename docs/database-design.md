@@ -10,8 +10,7 @@ erDiagram
   USER ||--o{ ENCOUNTER : "clinician_id"
   USER ||--o{ AUDIT_EVENT : "actor_id"
   PATIENT ||--o{ APPOINTMENT : "patient_id"
-  APPOINTMENT ||--o| ENCOUNTER : "appointment_id (unique)"
-  APPOINTMENT ||--o{ ENCOUNTER : "(id, clinician_id) composite FK"
+  APPOINTMENT ||--o| ENCOUNTER : "appointment_id UNIQUE and (id, clinician_id) composite FK"
   ENCOUNTER ||--o| VITALS : "encounter_id (unique)"
 
   USER {
@@ -35,17 +34,16 @@ erDiagram
   APPOINTMENT {
     uuid id PK
     uuid patient_id FK
-    text clinician_id FK
+    text clinician_id FK "with id: UNIQUE (id, clinician_id)"
     timestamptz start_at
     timestamptz end_at
     text status "scheduled|completed|cancelled"
     text reason
     text created_by
-    UK (id, clinician_id)
   }
   ENCOUNTER {
     uuid id PK
-    uuid appointment_id FK,UK
+    uuid appointment_id FK, UK
     text clinician_id FK
     text notes "patient derived via appointment"
     timestamptz created_at
